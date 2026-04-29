@@ -1,0 +1,29 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "type": "cppbuild",
+            "label": "C/C++: clang++ build active file", // this is the name of the task that will show up in the task runner
+            "command": "clang++", // paste the full path of your compiler if not in PATH
+            "args": [
+                "-fcolor-diagnostics",
+                "-fansi-escape-codes",
+                "-g", // this flag includes debug symbols in the compiled output
+                "${file}",
+                "-o",
+                "${workspaceFolder}/build/${fileBasenameNoExtension}" // this will output the compiled binary to a "build" folder in your workspace, with the same name as the source file (without extension on linux/macOS)
+            ],
+            "options": {
+                "cwd": "${fileDirname}" // specifies the working directory for the build task
+            },
+            "problemMatcher": [
+                "$gcc"
+            ],
+            "group": {
+                "kind": "build", // this groups the task under the "build" category in VS Code's task runner
+                "isDefault": true // this makes it the default build task, so you can run it with Ctrl+Shift+B (Cmd+Shift+B on macOS)
+            },
+            "detail": "compiler: /usr/bin/clang++" // this is just a detail message that will show up in the task runner, you can customize it as needed
+        }
+    ]
+}

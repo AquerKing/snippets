@@ -1,0 +1,38 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "(lldb) launch", // this is the name of the configuration that will show up in the debug dropdown
+            "type": "lldb", // this type support provided by the "CodeLLDB" extension, make sure to install it from the VS Code marketplace
+            "request": "launch", // this specifies that we want to launch a new debug session, as opposed to attaching to an existing process
+            "program": "${workspaceFolder}/build/${fileBasenameNoExtension}", // this should match the output path of the compiled binary from your build task
+            "args": [], // you can specify command line arguments to pass to your program here, if needed
+            "stopAtEntry": false, // set this to true if you want the debugger to stop at the entry point of your program (main function)
+            "cwd": "${workspaceFolder}" // this sets the working directory for the debug session to the folder containing your source files, you can change it to "${fileDirname}" if you prefer
+        },
+        {
+            "name": "(gdb) Launch",
+            "type": "cppdbg", // this type is provided by the "C/C++" extension, make sure to install it from the VS Code marketplace
+            "request": "launch",
+            "program": "${workspaceFolder}/build/${fileBasenameNoExtension}", // this should match the output path of the compiled binary from your build task
+            "args": [], // you can specify command line arguments to pass to your program here, if needed
+            "stopAtEntry": false, // set this to true if you want the debugger to stop at the entry point of your program (main function)
+            "cwd": "${fileDirname}", // this sets the working directory for the debug session to the directory of the source file, you can change it to "${workspaceFolder}" if you prefer
+            "environment": [],
+            "externalConsole": false, // set this to true if you want the debugger to launch an external console window for your program, which can be useful for interactive programs that require input
+            "MIMode": "gdb", // specify that we want to use gdb as the debugger
+            "setupCommands": [ // these are commands that will be run in the gdb console when the debugger starts, you can customize them as needed
+                {
+                    "description": "Enable pretty-printing for gdb",
+                    "text": "-enable-pretty-printing",
+                    "ignoreFailures": true
+                },
+                {
+                    "description": "Set Disassembly Flavor to Intel",
+                    "text": "-gdb-set disassembly-flavor intel",
+                    "ignoreFailures": true
+                }
+            ]
+        }
+    ]
+}
